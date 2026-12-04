@@ -2,9 +2,9 @@
 
 Read this first. Update it whenever the state of the work changes (rules in [CLAUDE.md](CLAUDE.md#keep-statusmd-current)).
 
-**Last updated:** 2026-11-28
-**Current phase:** Hand-off to human developers and clinicians. Peer review 01 fixes are merged ([SpiroGanas/ADHD_MCP#9](https://github.com/SpiroGanas/ADHD_MCP/pull/9), with no recorded review). Hand-off documents (review checklist, user guide, clinician quick start) are in review on branch `claude/production-handoff-docs-aozfkw`. Version 0.9.0; no release is tagged. 1.0.0 waits for a clinician's sign-off, a real model run and a real sandbox read (G3).
-**Branch:** `claude/production-handoff-docs-aozfkw` (hand-off documents in `docs/handoff/`)
+**Last updated:** 2026-12-04
+**Current phase:** Hand-off to human developers and clinicians. Peer review 01 fixes are merged ([SpiroGanas/ADHD_MCP#9](https://github.com/SpiroGanas/ADHD_MCP/pull/9), with no recorded review) and so are the hand-off documents (review checklist, user guide, clinician quick start; [SpiroGanas/ADHD_MCP#10](https://github.com/SpiroGanas/ADHD_MCP/pull/10)). Windows PowerShell variants of the run commands are in review on this branch. Version 0.9.0; no release is tagged. 1.0.0 waits for a clinician's sign-off, a real model run and a real sandbox read (G3).
+**Branch:** `claude/ecstatic-edison-nyfj53` (PowerShell documentation)
 
 ## Summary
 
@@ -12,6 +12,7 @@ A FastMCP 4.2 server, version 0.9.0, with ten read-only tools (tool contract 0.5
 
 ## Done
 
+- **Hand-off documents** (2026-12-03, [SpiroGanas/ADHD_MCP#10](https://github.com/SpiroGanas/ADHD_MCP/pull/10), merged; documentation only): three Word documents in [docs/handoff/](docs/handoff/README.md): a Human Review Checklist (about 130 items by reviewer role), a User Guide and a Clinician Quick Start Guide. Worked examples were produced by running 0.9.0 on the synthetic personas.
 - **Peer review 01 fixes** (2026-11-28, [SpiroGanas/ADHD_MCP#9](https://github.com/SpiroGanas/ADHD_MCP/pull/9), merged with no recorded review or comment, so open questions 21 and 22 still have no recorded answer; one commit per finding; owner decisions below). Safety gate: SNOMED-only or text-only conditions fail closed and dotless ICD-10-CM is repaired (S1); a result under an unverified PHQ-9 item 9 or C-SSRS code stops the gate (S2; persona p15). Clinical logic, drafts for the reviewer: `outside_intended_population` for under-18, no birth date or deceased (C3; persona p16); only active problem-list items are open-ended and reasons give dates (C1); one visit supplies at most one high-weight signal and follow-up visits are not new injuries (C2); current ADHD medication holds the suggestion (C4); unfilled orders are not exposure (C5). Privacy and security: withheld signals are "not checked" (P1); explicit policy for remote servers (P2); refusals audited (P4); https and 0600 audit file (P5). Data access: 404 on search, timestamps without offsets, start-up errors (D2-D4); filtered Observation searches, large-record benchmark, audit cap (D1). Versions: content fingerprint in outputs and release pins (X2); version 0.9.0 (G3). Tests and CI (T2, T3, T5-T8, T10) and documents (X1, X3-X7, P3). A clinical safety review of the branch before the pull request found two blocking defects in these fixes, both fixed: the gate's code-filtered Observation read missed a PHQ-9 item 9 recorded as a component of a local panel (B1), and the C4 medication check failed open on unreadable data (B2); five smaller points were fixed or documented. Full check: 2,720 tests, 100% branch coverage of rules, gate, orchestration and privacy.
 - **Peer review 01** (2026-11-27, `main` at `9e14e02`): [peer_review_01.md](peer_review_01.md). All of `src/` read, the check suite run (2,300 passed, coverage 98.65%), 17 read-only experiments on synthetic data. No code, test or data file changed. Findings are listed under "Next steps" and in the report.
 - **Phase 8** (items 1 to 8 except the live Lighthouse run; [SpiroGanas/ADHD_MCP#7](https://github.com/SpiroGanas/ADHD_MCP/pull/7), merged): `not_supported` data status (contract 0.4.0), dummy scorer, autism stub, Lighthouse adapter from public documentation, Oracle Health desk review, deployment guide, next-stage proposal, ADR 0014 (proposed).
@@ -22,7 +23,7 @@ A FastMCP 4.2 server, version 0.9.0, with ten read-only tools (tool contract 0.5
 
 ## In progress
 
-- **Hand-off documents** (branch `claude/production-handoff-docs-aozfkw`; documentation only, no code, test or data change): three Word documents in [docs/handoff/](docs/handoff/README.md). A **Human Review Checklist** of about 130 items grouped by reviewer role (owner, physician, suicide prevention lead, psychologist, nurse, pharmacist, coder, informaticist, software and security engineers, privacy, counsel, data scientist, operations), each with where to look and when it is needed; a **User Guide** (30 pages); a three-page **Clinician Quick Start Guide**. The worked examples were produced by running 0.9.0 on the synthetic personas. In review: [SpiroGanas/ADHD_MCP#10](https://github.com/SpiroGanas/ADHD_MCP/pull/10).
+- **PowerShell variants of the run commands** (branch `claude/ecstatic-edison-nyfj53`; documentation only): a user on Windows PowerShell got "not recognized as a name of a cmdlet" from the README's `ADHD_MCP_FIXTURE_DIR=... uv run adhd-mcp` (bash-only syntax). Added a `$env:NAME = "value"` block after each bash example that sets variables or uses `$PWD`, `\` continuations or `mkdir -p`, in `README.md`, `docs/guide/clients.md`, `docs/guide/configuration.md`, `docs/demo/assessment_walkthrough.md` and `docs/integration/lighthouse.md`, plus a note on Windows paths in the Claude Desktop JSON. Not changed: `CLAUDE.md` and `AGENTS.md` (written for agents, which run bash) and the Docker commands (the same in PowerShell). Pull request: see the table below.
 
 ## Next steps
 
@@ -130,4 +131,5 @@ Earlier decisions (Phases 1 to 3, 2026-11-26 and 2026-11-27): tooling in ADR 000
 | [SpiroGanas/ADHD_MCP#7](https://github.com/SpiroGanas/ADHD_MCP/pull/7) | Phase 8: VA readiness and extensibility | Merged |
 | [SpiroGanas/ADHD_MCP#8](https://github.com/SpiroGanas/ADHD_MCP/pull/8) | Peer review 01: findings only, no code changes | Merged |
 | [SpiroGanas/ADHD_MCP#9](https://github.com/SpiroGanas/ADHD_MCP/pull/9) | Peer review 01 fixes | Merged (no recorded review) |
-| [SpiroGanas/ADHD_MCP#10](https://github.com/SpiroGanas/ADHD_MCP/pull/10) | Hand-off documents: review checklist, user guide, clinician quick start | Open |
+| [SpiroGanas/ADHD_MCP#10](https://github.com/SpiroGanas/ADHD_MCP/pull/10) | Hand-off documents: review checklist, user guide, clinician quick start | Merged |
+| PowerShell variants of the run commands (PR number: see below) | Open |

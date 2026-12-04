@@ -20,7 +20,7 @@ Open the configuration file (Settings, Developer, Edit Config), which on macOS i
 }
 ```
 
-Restart Claude Desktop. If `uv` is not found, give its absolute path (`which uv`) as `command`.
+Restart Claude Desktop. If `uv` is not found, give its absolute path as `command` (`which uv` on macOS and Linux, `(Get-Command uv).Source` in PowerShell). On Windows, write paths in the JSON with forward slashes (`C:/Users/you/ADHD_MCP`) or doubled backslashes (`C:\\Users\\you\\ADHD_MCP`); a single backslash is an escape character in JSON and breaks the file.
 
 ## Claude Code
 
@@ -29,6 +29,14 @@ From the repository folder:
 ```bash
 claude mcp add adhd-mcp \
   --env ADHD_MCP_FIXTURE_DIR="$PWD/tests/personas/bundles" \
+  -- uv run --directory "$PWD" adhd-mcp
+```
+
+In Windows PowerShell:
+
+```powershell
+claude mcp add adhd-mcp `
+  --env ADHD_MCP_FIXTURE_DIR="$PWD\tests\personas\bundles" `
   -- uv run --directory "$PWD" adhd-mcp
 ```
 
@@ -45,6 +53,13 @@ The [MCP Inspector](https://github.com/modelcontextprotocol/inspector) is a brow
 ```bash
 ADHD_MCP_FIXTURE_DIR="$PWD/tests/personas/bundles" \
   npx @modelcontextprotocol/inspector uv run --directory "$PWD" adhd-mcp
+```
+
+In Windows PowerShell:
+
+```powershell
+$env:ADHD_MCP_FIXTURE_DIR = "$PWD\tests\personas\bundles"
+npx @modelcontextprotocol/inspector uv run --directory "$PWD" adhd-mcp
 ```
 
 Without Node, `uv run fastmcp inspect src/adhd_mcp/server.py:create_server` lists the tools, resources and prompts.

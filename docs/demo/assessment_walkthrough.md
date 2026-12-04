@@ -8,6 +8,13 @@ A demonstration script (Phase 5 exit criterion). It uses the synthetic persona c
 ADHD_MCP_FIXTURE_DIR=tests/personas/bundles uv run adhd-mcp
 ```
 
+In Windows PowerShell:
+
+```powershell
+$env:ADHD_MCP_FIXTURE_DIR = "tests/personas/bundles"
+uv run adhd-mcp
+```
+
 The persona catalog is dated 2026-06-15, so pass `"as_of": "2026-06-15"` in each call below.
 
 ## 1. A referral suggestion: p01
