@@ -41,6 +41,15 @@ Run it over stdio against the 14 synthetic personas in `tests/personas/bundles/`
 ADHD_MCP_FIXTURE_DIR=tests/personas/bundles uv run adhd-mcp
 ```
 
+On Windows PowerShell the `NAME=value command` form does not work; set the variable first:
+
+```powershell
+$env:ADHD_MCP_FIXTURE_DIR = "tests/personas/bundles"
+uv run adhd-mcp
+```
+
+(The variable lasts for that terminal window only. All shell examples in these documents are bash unless a PowerShell block follows them.)
+
 The server now waits for an MCP client on standard input; stop it with Ctrl+C. To use it, register it with a client instead (below), then ask, for example: *"Should I consider an ADHD screening referral for patient p01-patient?"* Patient ids are `p01-patient` to `p14-patient`; each persona is described in [tests/personas/catalog.toml](tests/personas/catalog.toml). The sample data are dated around 2026-06-15, so ask with `as_of` 2026-06-15 to see the documented outcomes.
 
 ### Connect an MCP client
@@ -64,6 +73,14 @@ With Claude Code:
 ```bash
 claude mcp add adhd-mcp \
   --env ADHD_MCP_FIXTURE_DIR="$PWD/tests/personas/bundles" \
+  -- uv run --directory "$PWD" adhd-mcp
+```
+
+In PowerShell:
+
+```powershell
+claude mcp add adhd-mcp `
+  --env ADHD_MCP_FIXTURE_DIR="$PWD\tests\personas\bundles" `
   -- uv run --directory "$PWD" adhd-mcp
 ```
 

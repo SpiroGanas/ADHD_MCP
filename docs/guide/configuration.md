@@ -26,6 +26,14 @@ uv run python scripts/load_personas.py
 ADHD_MCP_FHIR_BASE_URL=http://localhost:8080/fhir ADHD_MCP_SITE_CODES=synthetic uv run adhd-mcp
 ```
 
+In Windows PowerShell, set the variables first (the `docker` and `uv run python` lines are the same):
+
+```powershell
+$env:ADHD_MCP_FHIR_BASE_URL = "http://localhost:8080/fhir"
+$env:ADHD_MCP_SITE_CODES = "synthetic"
+uv run adhd-mcp
+```
+
 ### SMART backend services toward the FHIR server
 
 All five or none ([ADR 0012](../adr/0012-authentication.md)). Needs `ADHD_MCP_FHIR_BASE_URL`, which must use https except on localhost.
@@ -88,6 +96,13 @@ Sample data over stdio:
 ADHD_MCP_FIXTURE_DIR=tests/personas/bundles uv run adhd-mcp
 ```
 
+In Windows PowerShell, environment variables are set one per line with `$env:NAME = "value"` and last for that terminal window (`NAME=value command` is bash syntax and fails in PowerShell with "not recognized as a name of a cmdlet"):
+
+```powershell
+$env:ADHD_MCP_FIXTURE_DIR = "tests/personas/bundles"
+uv run adhd-mcp
+```
+
 Sample data over local, unauthenticated HTTP (testing only):
 
 ```bash
@@ -96,3 +111,16 @@ ADHD_MCP_FIXTURE_DIR=tests/personas/bundles ADHD_MCP_TRANSPORT=http \
 ADHD_MCP_ALLOW_UNAUTHENTICATED_HTTP=1 ADHD_MCP_AUDIT_FILE=build/audit.jsonl \
 uv run adhd-mcp
 ```
+
+In Windows PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force build | Out-Null
+$env:ADHD_MCP_FIXTURE_DIR = "tests/personas/bundles"
+$env:ADHD_MCP_TRANSPORT = "http"
+$env:ADHD_MCP_ALLOW_UNAUTHENTICATED_HTTP = "1"
+$env:ADHD_MCP_AUDIT_FILE = "build/audit.jsonl"
+uv run adhd-mcp
+```
+
+To clear a variable afterwards, run `Remove-Item Env:ADHD_MCP_TRANSPORT` (and likewise for the others), or open a new terminal.

@@ -28,6 +28,20 @@ ADHD_MCP_SMART_PRIVATE_KEY_FILE=/path/to/private-key.pem \
 uv run adhd-mcp
 ```
 
+In Windows PowerShell, set the same variables one per line (`NAME=value command` is bash syntax), then start the server:
+
+```powershell
+$env:ADHD_MCP_FHIR_BASE_URL = "https://sandbox-api.va.gov/services/fhir/v0/r4"
+$env:ADHD_MCP_FHIR_SERVER_PROFILE = "lighthouse"
+$env:ADHD_MCP_SMART_TOKEN_URL = "<token URL from the registration>"
+$env:ADHD_MCP_SMART_AUDIENCE = "<assertion audience (aud) from the registration>"
+$env:ADHD_MCP_SMART_CLIENT_ID = "<client id>"
+$env:ADHD_MCP_SMART_KEY_ID = "<key id of the registered public JWK>"
+$env:ADHD_MCP_SMART_SCOPE = "launch system/Patient.read system/Condition.read system/Observation.read system/Encounter.read system/Procedure.read system/MedicationRequest.read system/Medication.read"
+$env:ADHD_MCP_SMART_PRIVATE_KEY_FILE = "C:\path\to\private-key.pem"
+uv run adhd-mcp
+```
+
 The scope string above is a guess in the documented `launch` plus resource-scope form; **check it against the registration** (the developer portal lists the scopes for this API's CCG). No site code mapping exists for VA, so checks that need local codes report "not performed".
 
 ## Differences from a generic FHIR R4 server
