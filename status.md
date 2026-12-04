@@ -3,7 +3,7 @@
 Read this first. Update it whenever the state of the work changes (rules in [CLAUDE.md](CLAUDE.md#keep-statusmd-current)).
 
 **Last updated:** 2026-12-04
-**Current phase:** Hand-off to human developers and clinicians. Peer review 01 fixes are merged ([SpiroGanas/ADHD_MCP#9](https://github.com/SpiroGanas/ADHD_MCP/pull/9), with no recorded review) and so are the hand-off documents (review checklist, user guide, clinician quick start; [SpiroGanas/ADHD_MCP#10](https://github.com/SpiroGanas/ADHD_MCP/pull/10)). Windows PowerShell variants of the run commands are in review on this branch. Version 0.9.0; no release is tagged. 1.0.0 waits for a clinician's sign-off, a real model run and a real sandbox read (G3).
+**Current phase:** Hand-off to human developers and clinicians. Peer review 01 fixes are merged ([SpiroGanas/ADHD_MCP#9](https://github.com/SpiroGanas/ADHD_MCP/pull/9), with no recorded review) and so are the hand-off documents (review checklist, user guide, clinician quick start; [SpiroGanas/ADHD_MCP#10](https://github.com/SpiroGanas/ADHD_MCP/pull/10)). Windows PowerShell variants of the run commands are in review ([SpiroGanas/ADHD_MCP#11](https://github.com/SpiroGanas/ADHD_MCP/pull/11)). Version 0.9.0; no release is tagged. 1.0.0 waits for a clinician's sign-off, a real model run and a real sandbox read (G3).
 **Branch:** `claude/ecstatic-edison-nyfj53` (PowerShell documentation)
 
 ## Summary
@@ -23,7 +23,7 @@ A FastMCP 4.2 server, version 0.9.0, with ten read-only tools (tool contract 0.5
 
 ## In progress
 
-- **PowerShell variants of the run commands** (branch `claude/ecstatic-edison-nyfj53`; documentation only): a user on Windows PowerShell got "not recognized as a name of a cmdlet" from the README's `ADHD_MCP_FIXTURE_DIR=... uv run adhd-mcp` (bash-only syntax). Added a `$env:NAME = "value"` block after each bash example that sets variables or uses `$PWD`, `\` continuations or `mkdir -p`, in `README.md`, `docs/guide/clients.md`, `docs/guide/configuration.md`, `docs/demo/assessment_walkthrough.md` and `docs/integration/lighthouse.md`, plus a note on Windows paths in the Claude Desktop JSON. Not changed: `CLAUDE.md` and `AGENTS.md` (written for agents, which run bash) and the Docker commands (the same in PowerShell). Pull request: see the table below.
+- **PowerShell variants of the run commands** (branch `claude/ecstatic-edison-nyfj53`; documentation only): a user on Windows PowerShell got "not recognized as a name of a cmdlet" from the README's `ADHD_MCP_FIXTURE_DIR=... uv run adhd-mcp` (bash-only syntax). Added a `$env:NAME = "value"` block after each bash example that sets variables or uses `$PWD`, `\` continuations or `mkdir -p`, in `README.md`, `docs/guide/clients.md`, `docs/guide/configuration.md`, `docs/demo/assessment_walkthrough.md` and `docs/integration/lighthouse.md`, plus a note on Windows paths in the Claude Desktop JSON. Not changed: `CLAUDE.md` and `AGENTS.md` (written for agents, which run bash) and the Docker commands (the same in PowerShell). In review: [SpiroGanas/ADHD_MCP#11](https://github.com/SpiroGanas/ADHD_MCP/pull/11).
 
 ## Next steps
 
@@ -132,4 +132,4 @@ Earlier decisions (Phases 1 to 3, 2026-11-26 and 2026-11-27): tooling in ADR 000
 | [SpiroGanas/ADHD_MCP#8](https://github.com/SpiroGanas/ADHD_MCP/pull/8) | Peer review 01: findings only, no code changes | Merged |
 | [SpiroGanas/ADHD_MCP#9](https://github.com/SpiroGanas/ADHD_MCP/pull/9) | Peer review 01 fixes | Merged (no recorded review) |
 | [SpiroGanas/ADHD_MCP#10](https://github.com/SpiroGanas/ADHD_MCP/pull/10) | Hand-off documents: review checklist, user guide, clinician quick start | Merged |
-| PowerShell variants of the run commands (PR number: see below) | Open |
+| [SpiroGanas/ADHD_MCP#11](https://github.com/SpiroGanas/ADHD_MCP/pull/11) | PowerShell variants of the run commands | Open |
