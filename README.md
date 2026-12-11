@@ -170,3 +170,8 @@ Never commit real patient data, credentials, or anything derived from a real hea
 ## License
 
 [MIT](LICENSE)
+
+
+## Note
+
+This is a personal project. It is not affiliated with or endorsed by the U.S. Department of Veterans Affairs.
